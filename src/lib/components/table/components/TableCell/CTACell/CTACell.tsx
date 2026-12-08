@@ -4,6 +4,10 @@ import { ReactNode } from 'react';
 import styles from './CTACell.module.scss';
 import { IconRenderer } from '../../IconRenderer/IconRenderer';
 import { Button } from '../../../../button';
+import {
+  DataAttributes,
+  pickDataAttributes,
+} from '../../../../../util/dataAttributes';
 
 export type CTACellProps = {
   title: ReactNode;
@@ -18,7 +22,7 @@ export type CTACellProps = {
   className?: string;
   dataTestId?: string;
   onClick?: () => void;
-};
+} & DataAttributes;
 
 export const CTACell = ({
   title,
@@ -33,6 +37,7 @@ export const CTACell = ({
   className,
   dataTestId,
   onClick,
+  ...rest
 }: CTACellProps) => {
   const renderedIcon = (
     <IconRenderer icon={icon} imageComponent={imageComponent} />
@@ -60,6 +65,7 @@ export const CTACell = ({
           target: '_blank',
           rel: 'noopener noreferrer',
         }}
+        {...pickDataAttributes(rest)}
         className={classNames('mt16 w100', styles.button, {
           'p-btn--primary': !grey,
           'p-btn--secondary-grey': grey,

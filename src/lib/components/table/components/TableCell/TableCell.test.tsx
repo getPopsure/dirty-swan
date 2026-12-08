@@ -106,4 +106,21 @@ describe('TableCell', () => {
     expect(cellText).toHaveClass('p-h4');
     expect(cellText).not.toHaveClass('p-h2');
   });
+
+  it('passes data attributes of a CTA cell to its button only', () => {
+    setup({
+      type: 'CTA',
+      title: 'Basic',
+      buttonCaption: 'Get covered',
+      href: 'https://example.com',
+      cellId: 'basic',
+      'data-track-id': 'plan-table-basic',
+    });
+
+    const link = screen.getByRole('link', { name: 'Get covered' });
+
+    expect(link).toHaveAttribute('data-track-id', 'plan-table-basic');
+    expect(link).not.toHaveAttribute('cellId');
+    expect(screen.getByRole('cell')).not.toHaveAttribute('data-track-id');
+  });
 });
