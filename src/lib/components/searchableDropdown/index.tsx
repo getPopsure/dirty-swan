@@ -24,6 +24,8 @@ export interface SearchableDropdownProps {
   placeholder?: string;
   triggerPlaceholder?: string;
   noResultsText?: string;
+  maxOptions?: number;
+  moreResultsText?: string;
   groupName?: string;
   dropUp?: boolean;
   condensed?: boolean;
@@ -40,6 +42,8 @@ export const SearchableDropdown = ({
   placeholder = 'Search',
   triggerPlaceholder,
   noResultsText = 'No results found',
+  maxOptions,
+  moreResultsText = 'Keep typing to see more results',
   groupName: groupNameProp,
   dropUp = false,
   condensed = false,
@@ -101,6 +105,8 @@ export const SearchableDropdown = ({
       });
   }, [options, searchTerm]);
 
+  const visibleOptions = filteredOptions.slice(0, maxOptions);
+
   const selectedOption = options.find((option) => option.id === value);
 
   const handleTriggerClick = () => {
@@ -112,15 +118,15 @@ export const SearchableDropdown = ({
       e.preventDefault();
       const target =
         e.key === 'ArrowDown'
-          ? filteredOptions[0]
-          : filteredOptions[filteredOptions.length - 1];
+          ? visibleOptions[0]
+          : visibleOptions[visibleOptions.length - 1];
       if (target) {
         setLocalValue(target.id);
         optionRefs.current.get(target.id)?.focus();
       }
     } else if (e.key === 'Enter') {
       e.preventDefault();
-      const target = filteredOptions[0];
+      const target = visibleOptions[0];
       if (target) {
         onChange(target.id);
         closeAndRestoreFocus();
@@ -141,14 +147,14 @@ export const SearchableDropdown = ({
   const handleOptionKeyDown = (e: React.KeyboardEvent, optionId: string) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
       e.preventDefault();
-      const currentIndex = filteredOptions.findIndex(
+      const currentIndex = visibleOptions.findIndex(
         (o) => o.id === optionId
       );
       const nextIndex =
         e.key === 'ArrowDown'
-          ? Math.min(currentIndex + 1, filteredOptions.length - 1)
+          ? Math.min(currentIndex + 1, visibleOptions.length - 1)
           : Math.max(currentIndex - 1, 0);
-      const next = filteredOptions[nextIndex];
+      const next = visibleOptions[nextIndex];
       if (next) {
         setLocalValue(next.id);
         optionRefs.current.get(next.id)?.focus();
@@ -224,7 +230,7 @@ export const SearchableDropdown = ({
             </div>
           )}
           <div className={styles.optionList} role="radiogroup" aria-label={groupName}>
-            {filteredOptions.map((option) => (
+            {visibleOptions.map((option) => (
               <div key={option.id} className={styles.optionWrapper}>
                 <input
                   type="radio"
@@ -257,6 +263,11 @@ export const SearchableDropdown = ({
             {filteredOptions.length === 0 && (
               <p className={`p-p tc-neutral-500 ${styles.noResults}`}>
                 {noResultsText}
+              </p>
+            )}
+            {filteredOptions.length > visibleOptions.length && (
+              <p className={`p-p tc-neutral-500 ${styles.noResults}`}>
+                {moreResultsText}
               </p>
             )}
           </div>
