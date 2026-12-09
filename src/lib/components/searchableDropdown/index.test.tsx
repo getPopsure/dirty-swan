@@ -80,6 +80,36 @@ describe('SearchableDropdown', () => {
 
       expect(screen.getByText('Nothing here')).toBeInTheDocument();
     });
+
+    it('should render only maxOptions options and the more results text when more match', async () => {
+      const { user } = setup({ maxOptions: 2 });
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getAllByRole('radio')).toHaveLength(2);
+      expect(screen.getByText('Keep typing to see more results')).toBeInTheDocument();
+    });
+
+    it('should not show the more results text when matches do not exceed maxOptions', async () => {
+      const { user } = setup({ maxOptions: options.length });
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getAllByRole('radio')).toHaveLength(options.length);
+      expect(screen.queryByText('Keep typing to see more results')).not.toBeInTheDocument();
+    });
+
+    it('should not show the more results text without maxOptions', async () => {
+      const { user } = setup();
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.queryByText('Keep typing to see more results')).not.toBeInTheDocument();
+    });
+
+    it('should render a custom moreResultsText', async () => {
+      const { user } = setup({ maxOptions: 2, moreResultsText: 'Refine your search' });
+      await user.click(screen.getByRole('button'));
+
+      expect(screen.getByText('Refine your search')).toBeInTheDocument();
+    });
   });
 
   describe('open / close', () => {
@@ -196,6 +226,15 @@ describe('SearchableDropdown', () => {
 
       expect(screen.getByPlaceholderText('Find a country')).toBeInTheDocument();
     });
+
+    it('should drop the more results text once typing narrows matches below maxOptions', async () => {
+      const { user } = setup({ searchable: true, maxOptions: 2 });
+      await user.click(screen.getByRole('button'));
+      await user.type(screen.getByPlaceholderText('Search'), 'ita');
+
+      expect(screen.getAllByRole('radio')).toHaveLength(1);
+      expect(screen.queryByText('Keep typing to see more results')).not.toBeInTheDocument();
+    });
   });
 
   describe('keyboard navigation', () => {
@@ -213,6 +252,15 @@ describe('SearchableDropdown', () => {
       await user.keyboard('{ArrowUp}');
 
       expect(screen.getByRole('radio', { name: 'Portugal' })).toHaveFocus();
+    });
+
+    it('should move focus to the last rendered option on ArrowUp from search input', async () => {
+      const { user } = setup({ searchable: true, maxOptions: 2 });
+      await user.click(screen.getByRole('button'));
+      await user.keyboard('{ArrowUp}');
+
+      expect(screen.getByRole('radio', { name: 'France' })).toHaveFocus();
+      expect(screen.queryByRole('radio', { name: 'Portugal' })).not.toBeInTheDocument();
     });
 
     it('should navigate between options with ArrowDown and ArrowUp', async () => {
@@ -339,56 +387,6 @@ describe('SearchableDropdown', () => {
       await user.keyboard('{Escape}');
 
       expect(screen.getByRole('button')).toHaveFocus();
-    });
-  });
-
-  describe('maxOptions', () => {
-    it('should render only maxOptions options and the more results text when more match', async () => {
-      const { user } = setup({ maxOptions: 2 });
-      await user.click(screen.getByRole('button'));
-
-      expect(screen.getAllByRole('radio')).toHaveLength(2);
-      expect(screen.getByText('Keep typing to see more results')).toBeInTheDocument();
-    });
-
-    it('should not show the more results text when matches do not exceed maxOptions', async () => {
-      const { user } = setup({ maxOptions: options.length });
-      await user.click(screen.getByRole('button'));
-
-      expect(screen.getAllByRole('radio')).toHaveLength(options.length);
-      expect(screen.queryByText('Keep typing to see more results')).not.toBeInTheDocument();
-    });
-
-    it('should not show the more results text without maxOptions', async () => {
-      const { user } = setup();
-      await user.click(screen.getByRole('button'));
-
-      expect(screen.queryByText('Keep typing to see more results')).not.toBeInTheDocument();
-    });
-
-    it('should drop the more results text once typing narrows matches below maxOptions', async () => {
-      const { user } = setup({ searchable: true, maxOptions: 2 });
-      await user.click(screen.getByRole('button'));
-      await user.type(screen.getByPlaceholderText('Search'), 'ita');
-
-      expect(screen.getAllByRole('radio')).toHaveLength(1);
-      expect(screen.queryByText('Keep typing to see more results')).not.toBeInTheDocument();
-    });
-
-    it('should move focus to the last rendered option on ArrowUp from search input', async () => {
-      const { user } = setup({ searchable: true, maxOptions: 2 });
-      await user.click(screen.getByRole('button'));
-      await user.keyboard('{ArrowUp}');
-
-      expect(screen.getByRole('radio', { name: 'France' })).toHaveFocus();
-      expect(screen.queryByRole('radio', { name: 'Portugal' })).not.toBeInTheDocument();
-    });
-
-    it('should render a custom moreResultsText', async () => {
-      const { user } = setup({ maxOptions: 2, moreResultsText: 'Refine your search' });
-      await user.click(screen.getByRole('button'));
-
-      expect(screen.getByText('Refine your search')).toBeInTheDocument();
     });
   });
 
