@@ -38,6 +38,14 @@ const story = {
       description: 'Text shown when no options match the search',
       control: 'text',
     },
+    maxOptions: {
+      description: 'Maximum number of matching options to render',
+      control: 'number',
+    },
+    moreResultsText: {
+      description: 'Text shown when more options match than are rendered',
+      control: 'text',
+    },
     groupName: {
       description: 'Name attribute for the radio group',
       control: 'text',
@@ -72,6 +80,7 @@ const story = {
     placeholder: 'Search',
     triggerPlaceholder: 'Select a country',
     noResultsText: 'No results found',
+    moreResultsText: 'Keep typing to see more results',
     groupName: 'country',
     dropUp: false,
     condensed: false,
@@ -139,6 +148,37 @@ export const Searchable = {
   },
 
   name: 'Searchable',
+};
+
+export const WithMaxOptions = {
+  render: (args: SearchableDropdownProps) => {
+    const [selected, setSelected] = useState(args.value);
+
+    const options = Array.from({ length: 5000 }, (_, i) => ({
+      id: `${i}`,
+      label: `Option ${i + 1}`,
+    }));
+
+    return (
+      <div style={{ width: 300 }}>
+        <SearchableDropdown
+          {...args}
+          options={options}
+          searchable
+          value={selected}
+          onChange={(val) => {
+            args.onChange(val);
+            setSelected(val);
+          }}
+        />
+      </div>
+    );
+  },
+
+  args: {
+    maxOptions: 100,
+  },
+  name: 'With Max Options',
 };
 
 export const WithIcons = {
