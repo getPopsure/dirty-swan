@@ -17,7 +17,7 @@ const story = {
     },
     items: {
       description:
-        'Accordion items to be displayed. Each item should have an id, question, and answer. Optionally, an icon can be added to the item. \n\nThe answer property accepts markdown.',
+        'Accordion items to be displayed. Each item should have an id, question, and answer. Optionally, an icon can be added to the item. \n\nThe answer property accepts markdown. \n\nAny `data-*` attribute on an item (e.g. `data-track-id`) is applied to the button of that item.',
     },
     renderAnswer: {
       description:
@@ -39,6 +39,7 @@ const story = {
         question: 'What is the meaning of life?',
         answer: '42',
         icon: <CpuIcon size={24} />,
+        'data-track-id': 'faq-meaning-of-life',
       },
       {
         id: '2',

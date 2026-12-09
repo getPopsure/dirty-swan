@@ -4,7 +4,12 @@ import { CTACell } from './CTACell';
 const story = {
   title: 'JSX/Table/Cells',
   component: CTACell,
-  argTypes: {},
+  argTypes: {
+    'data-track-id': {
+      description:
+        'Any `data-*` attribute is applied to the button. `dataTestId` stays on the wrapper.',
+    },
+  },
   args: {
     title: 'BARMER',
     price: '€277',
@@ -12,6 +17,7 @@ const story = {
     buttonCaption: 'Get covered',
     grey: false,
     narrow: false,
+    'data-track-id': 'plan-table-barmer',
   },
 };
 
@@ -23,6 +29,7 @@ export const CTACellStory = {
     buttonCaption,
     grey,
     narrow,
+    'data-track-id': dataTrackId,
   }: React.ComponentProps<typeof CTACell>) => (
     <div className="p48 d-flex fd-column gap16 bg-white">
       <CTACell
@@ -33,6 +40,7 @@ export const CTACellStory = {
         href=""
         grey={grey}
         narrow={narrow}
+        data-track-id={dataTrackId}
       />
     </div>
   ),

@@ -5,8 +5,9 @@ import AnimateHeight from 'react-animate-height';
 import styles from './style.module.scss';
 import { ChevronDownIcon } from '../icon';
 import { Card } from '../cards/card';
+import { DataAttributes, pickDataAttributes } from '../../util/dataAttributes';
 
-export interface AccordionItem {
+export interface AccordionItem extends DataAttributes {
   id: string;
   question: string;
   icon?: ReactNode;
@@ -118,6 +119,7 @@ const Accordion = ({
               dropShadow={false}
               onClick={() => handleClick(questionData)}
               aria-expanded={isOpen}
+              {...pickDataAttributes(questionData)}
               actionIcon={
                 <ChevronDownIcon
                   className={classnamesUtil(styles.chevron, {
