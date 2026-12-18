@@ -16,6 +16,12 @@ const story = {
     selectedIndex: {
       description: 'The currently selected index',
     },
+    variant: {
+      description:
+        'Visual style. `slim` is 40px high on a white background and shows subtitles next to the title.',
+      control: 'radio',
+      options: ['default', 'slim'],
+    },
     onChange: {
       action: true,
       table: {
@@ -68,6 +74,29 @@ export const SegmentedControlWithSubtitle = {
         values={[
           { title: 'Basic', subtitle: '€288,65' },
           { title: 'Premium', subtitle: '€288,65' },
+        ]}
+        selectedIndex={index}
+        onChange={handleOnChange}
+      />
+    );
+  },
+};
+
+export const SegmentedControlSlim = {
+  render: ({ onChange, selectedIndex }: SegmentedControlProps) => {
+    const [index, setIndex] = useState(selectedIndex);
+
+    const handleOnChange = (newIndex: number) => {
+      onChange?.(newIndex);
+      setIndex(newIndex);
+    };
+
+    return (
+      <SegmentedControl
+        variant="slim"
+        values={[
+          { title: 'Monthly', subtitle: '' },
+          { title: 'Yearly', subtitle: 'Save 6%' },
         ]}
         selectedIndex={index}
         onChange={handleOnChange}

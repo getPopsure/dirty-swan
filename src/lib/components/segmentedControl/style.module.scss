@@ -8,6 +8,12 @@
   padding: 0 8px;
 }
 
+.background-container--slim {
+  background-color: var(--ds-white);
+  border: 1px solid var(--ds-neutral-200);
+  padding: 0 3px;
+}
+
 .chip-container {
   display: flex;
   align-items: center;
@@ -21,6 +27,11 @@
   padding-left: 16px;
   padding-right: 16px;
 
+  &--slim {
+    padding-left: 12px;
+    padding-right: 12px;
+  }
+
   &:focus {
     outline-color: var(--ds-primary-900);
     outline-offset: 2px;
@@ -33,8 +44,6 @@
   background-color: var(--ds-neutral-900);
   border-radius: 8px;
 
-  top: 8px;
-
   z-index: 1;
 
   transition: width 0.3s, left 0.3s;
@@ -42,4 +51,7 @@
 
 .text-color {
   transition: color 0.15s ease-in;
+}
+.slim-subtitle {
+  opacity: 0.6;
 }
