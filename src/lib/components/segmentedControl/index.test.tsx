@@ -42,4 +42,22 @@ describe('SegmentedControl component', () => {
 
     expect(callback.mock.calls).toEqual([[0], [1]]);
   });
+
+  it('Should show the subtitle next to the title in the slim variant', () => {
+    const { getByText } = render(
+      <SegmentedControl
+        variant="slim"
+        values={[
+          { title: 'Monthly', subtitle: 'Flexible' },
+          { title: 'Yearly', subtitle: 'Save 6%' },
+        ]}
+        onChange={() => {}}
+        selectedIndex={0}
+      />
+    );
+
+    expect(getByText('Save 6%').parentElement).toHaveTextContent(
+      'YearlySave 6%'
+    );
+  });
 });
