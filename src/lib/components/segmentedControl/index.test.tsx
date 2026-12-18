@@ -43,10 +43,10 @@ describe('SegmentedControl component', () => {
     expect(callback.mock.calls).toEqual([[0], [1]]);
   });
 
-  it('Should show the subtitle next to the title in the slim variant', () => {
+  it('Should show the subtitle next to the title in the small size', () => {
     const { getByText } = render(
       <SegmentedControl
-        variant="slim"
+        size="small"
         values={[
           { title: 'Monthly', subtitle: 'Flexible' },
           { title: 'Yearly', subtitle: 'Save 6%' },

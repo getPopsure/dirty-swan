@@ -8,7 +8,7 @@
   padding: 0 8px;
 }
 
-.background-container--slim {
+.background-container--small {
   background-color: var(--ds-white);
   border: 1px solid var(--ds-neutral-200);
   padding: 0 3px;
@@ -27,7 +27,7 @@
   padding-left: 16px;
   padding-right: 16px;
 
-  &--slim {
+  &--small {
     padding-left: 12px;
     padding-right: 12px;
   }
@@ -52,6 +52,6 @@
 .text-color {
   transition: color 0.15s ease-in;
 }
-.slim-subtitle {
+.small-subtitle {
   opacity: 0.6;
 }
