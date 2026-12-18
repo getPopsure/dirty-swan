@@ -6,21 +6,21 @@ interface TitleWithSubtitle {
   subtitle: string;
 }
 
-export type SegmentedControlVariant = 'default' | 'slim';
+export type SegmentedControlSize = 'default' | 'small';
 
 export interface SegmentedControlProps {
   className?: string;
   values: Array<TitleWithSubtitle> | Array<string>;
   selectedIndex: number;
   onChange: (selectedIndex: number) => void;
-  variant?: SegmentedControlVariant;
+  size?: SegmentedControlSize;
 }
 
 const getDimensions = (
-  variant: SegmentedControlVariant,
+  size: SegmentedControlSize,
   hasSubtitle: boolean
 ) => {
-  if (variant === 'slim') {
+  if (size === 'small') {
     return { height: 38, chipTop: 3, chipHeight: 32 };
   }
 
@@ -36,7 +36,7 @@ const SegmentedControl = ({
   values,
   selectedIndex,
   onChange,
-  variant = 'default',
+  size = 'default',
 }: SegmentedControlProps) => {
   const [selectedChipBackgroundWidthLeft, setSelectedChipBackgroundWidthLeft] =
     useState<{
@@ -44,9 +44,9 @@ const SegmentedControl = ({
       width: number;
     }>({ left: 0, width: 0 });
   const chipContainer = useRef<HTMLDivElement | null>(null);
-  const isSlim = variant === 'slim';
+  const isSmall = size === 'small';
   const { height, chipTop, chipHeight } = getDimensions(
-    variant,
+    size,
     typeof values[0] !== 'string'
   );
 
@@ -63,7 +63,7 @@ const SegmentedControl = ({
     <div className={className}>
       <div
         className={`${styles['background-container']} ${
-          isSlim ? styles['background-container--slim'] : ''
+          isSmall ? styles['background-container--small'] : ''
         }`}
       >
         <div
@@ -86,31 +86,31 @@ const SegmentedControl = ({
                 onClick={() => {
                   onChange(index);
                 }}
-                className={`${styles.chip} ${isSlim ? styles['chip--slim'] : ''}`}
+                className={`${styles.chip} ${isSmall ? styles['chip--small'] : ''}`}
                 key={typeof value === 'string' ? value : value.title}
               >
-                {isSlim && (
+                {isSmall && (
                   <div
                     className={`p-p fw-bold ta-center ${selectedColor} ${styles['text-color']}`}
                   >
                     {typeof value === 'string' ? value : value.title}
                     {typeof value !== 'string' && value.subtitle && (
                       <span
-                        className={`fw-normal ml4 ${styles['slim-subtitle']}`}
+                        className={`fw-normal ml4 ${styles['small-subtitle']}`}
                       >
                         {value.subtitle}
                       </span>
                     )}
                   </div>
                 )}
-                {!isSlim && typeof value === 'string' && (
+                {!isSmall && typeof value === 'string' && (
                   <div
                     className={`p-h4 ta-center ${selectedColor} ${styles['text-color']}`}
                   >
                     {value}
                   </div>
                 )}
-                {!isSlim && typeof value !== 'string' && (
+                {!isSmall && typeof value !== 'string' && (
                   <>
                     <div
                       className={`p-h4 ta-center ${selectedColor} ${styles['text-color']}`}

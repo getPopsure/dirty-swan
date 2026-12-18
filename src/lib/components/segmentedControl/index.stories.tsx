@@ -16,11 +16,11 @@ const story = {
     selectedIndex: {
       description: 'The currently selected index',
     },
-    variant: {
+    size: {
       description:
-        'Visual style. `slim` is 40px high on a white background and shows subtitles next to the title.',
+        'Height of the control. `small` is 40px high on a white background and shows subtitles next to the title.',
       control: 'radio',
-      options: ['default', 'slim'],
+      options: ['default', 'small'],
     },
     onChange: {
       action: true,
@@ -82,7 +82,7 @@ export const SegmentedControlWithSubtitle = {
   },
 };
 
-export const SegmentedControlSlim = {
+export const SegmentedControlSmall = {
   render: ({ onChange, selectedIndex }: SegmentedControlProps) => {
     const [index, setIndex] = useState(selectedIndex);
 
@@ -93,7 +93,7 @@ export const SegmentedControlSlim = {
 
     return (
       <SegmentedControl
-        variant="slim"
+        size="small"
         values={[
           { title: 'Monthly', subtitle: '' },
           { title: 'Yearly', subtitle: 'Save 6%' },
